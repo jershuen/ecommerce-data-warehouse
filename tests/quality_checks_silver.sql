@@ -20,7 +20,7 @@ Usage Notes:
  How to read a check:
    <ID> | <aspect tags> <what is checked>
    Expectation : what a healthy table returns
-   Result      : what you actually found (only where you recorded it)
+   Result      : what the query returned
    Verdict     : decision taken (keep / flag / exclude in gold / fix)
    Status tags : [i] information
 
