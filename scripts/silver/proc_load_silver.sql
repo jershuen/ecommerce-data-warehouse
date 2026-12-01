@@ -72,7 +72,7 @@ BEGIN
                            [NULL handling]  lat/lng NULL here means "genuinely unknown", not "not applicable".
                          [Standardisation]  TRIM() on city and state.
 
-            Checks : silver_checking_organised.sql, section A
+            Checks : quality_checks_silver.sql, section A
             ============================================================================= */
         PRINT '----------------------------------------------------';
         PRINT 'Loading silver.slm_geolocation'
