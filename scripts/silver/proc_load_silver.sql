@@ -203,6 +203,7 @@ BEGIN
             THEN g.geolocation_city
             ELSE UPPER(TRIM(c.customer_city))
         END AS customer_city,  
+		-- Standardise state to the reference spelling   [Standardisation][Erroneous data]
         CASE WHEN g.geolocation_state != UPPER(TRIM(c.customer_state))
             THEN g.geolocation_state
             ELSE UPPER(TRIM(c.customer_state))
