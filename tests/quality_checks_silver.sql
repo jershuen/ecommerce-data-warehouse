@@ -925,7 +925,7 @@ CONCAT(review_score, ',',
 		review_comment_message, ',',
 		review_creation_date, ',',
 		CONVERT(VARCHAR(50), review_answer_timestamp, 120)) AS review_record,
-COUNT(DISTINCT review_id)
+COUNT(DISTINCT review_id) duplicate_distinct_reviews
 FROM silver.ecom_order_reviews
 GROUP BY CONCAT(review_score, ',',
 		review_comment_title, ',',
