@@ -296,13 +296,12 @@ WHERE product_weight_g <= 0 OR product_length_cm <= 0 OR product_height_cm <= 0
 --   english translation, and 610 products had no category name.
 -- Verdict: the 2 categories are now appended to the translation table by the
 --   transformation; they still need a manual english translation (see E2).
-SELECT product_category_name, COUNT(*) 
-FROM silver.pim_products
-WHERE product_category_name NOT IN
-(SELECT product_category_name
-FROM silver.pim_product_category_name_translation)
-OR product_category_name IS NULL
-GROUP BY product_category_name
+SELECT DISTINCT product_category_name
+FROM bronze.pim_products p
+WHERE NOT EXISTS 
+(SELECT 1
+FROM bronze.pim_product_category_name_translation pc 
+WHERE pc.product_category_name = p.product_category_name)
 ;
 
 
@@ -942,10 +941,11 @@ ORDER BY COUNT(DISTINCT review_id) DESC
 -- Results: there are 124 orders that are not rapid, and 1479 rapid orders. 
 -- Verdict: non-rapid orders with same reviews are very likely system errors and must be excluded in gold.
 SELECT o.c_order_rapid_check, COUNT(*)
-FROM bronze.ecom_order_reviews r
+FROM silver.ecom_order_reviews r
 LEFT JOIN silver.ecom_orders o
 ON o.order_id = r.order_id
-WHERE r.review_id IN (SELECT review_id FROM bronze.ecom_order_reviews				
+WHERE EXISTS (SELECT 1 FROM silver.ecom_order_reviews r2
+						WHERE r2.review_id = r.review_id
 						GROUP BY review_id HAVING COUNT(*) >1)
 GROUP BY o.c_order_rapid_check
 ;
