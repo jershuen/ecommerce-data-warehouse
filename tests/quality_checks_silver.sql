@@ -940,7 +940,7 @@ ORDER BY COUNT(DISTINCT review_id) DESC
 -- Expectation: Only Rapid orders
 -- Results: there are 124 orders that are not rapid, and 1479 rapid orders. 
 -- Verdict: non-rapid orders with same reviews are very likely system errors and must be excluded in gold.
-SELECT o.c_order_rapid_check, COUNT(*)
+SELECT o.c_order_rapid_check, COUNT(*) duplicate_instances
 FROM silver.ecom_order_reviews r
 LEFT JOIN silver.ecom_orders o
 ON o.order_id = r.order_id
